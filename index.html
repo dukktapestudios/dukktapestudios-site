@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dukktape Studios | Trading Cards, Games and Collectibles</title>
+<meta name="description" content="One-man studio. Home of Hoofprint Legends horse trading cards, the Member Berries binder, and more.">
+<link rel="canonical" href="https://dukktapestudios.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dukktape Studios">
+<meta property="og:title" content="Dukktape Studios | Trading Cards, Games and Collectibles">
+<meta property="og:description" content="One-man studio. Home of Hoofprint Legends horse trading cards, the Member Berries binder, and more.">
+<meta property="og:url" content="https://dukktapestudios.com/">
+<meta property="og:image" content="https://dukktapestudios.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dukktape Studios duck logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dukktape Studios | Trading Cards, Games and Collectibles">
+<meta name="twitter:description" content="One-man studio. Home of Hoofprint Legends horse trading cards, the Member Berries binder, and more.">
+<meta name="twitter:image" content="https://dukktapestudios.com/assets/og-image.jpg">
+<link rel="icon" href="assets/dukktape_studios_logo_v4_smirk_transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#1b1d21; --steel:#262a30; --steel2:#2f343b; --edge:#3d434c;
+    --yellow:#f5c518; --silver:#c9ced6; --text:#f1f2f4; --muted:#a9b0ba;
+    --hp-green:#1f4d38; --hp-gold:#d9b15c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:"Inter",system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 28% 42%, rgba(255,255,255,.055), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg,#22252a 0%, #17191c 100%);
+    min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden;
+  }
+  .hazard{height:22px; flex:none;
+    background:repeating-linear-gradient(135deg, var(--yellow) 0 26px, #141518 26px 52px);
+    box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .hazard.bottom{box-shadow:0 -2px 0 rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.2)}
+
+  header{min-height:64px; height:auto; flex:none; display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:10px 64px; border-bottom:1px solid rgba(255,255,255,.06);}
+  .brand{display:flex; align-items:center; gap:12px; font-family:"Barlow Condensed","Inter",sans-serif;
+    font-weight:700; font-size:22px; letter-spacing:.06em; text-transform:uppercase; color:#e7e9ec}
+  .brand img{width:46px; height:46px; object-fit:contain}
+  .brand b{color:var(--yellow); font-weight:700}
+  .brand-text{display:flex; flex-direction:row; align-items:center; gap:10px; line-height:1}
+  .vet{display:inline-flex; align-items:center; align-self:center; height:16px; padding:0 6px;
+    border:1px solid rgba(245,197,24,.42); border-radius:3px;
+    font-family:"JetBrains Mono",monospace; font-size:9px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:rgba(245,197,24,.86);
+    background:rgba(245,197,24,.06)}
+  .header-tools{display:flex; flex-direction:column; align-items:flex-end; gap:7px; min-width:0}
+  .job{font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
+  .job span{color:var(--yellow)}
+  .shop-links{display:flex; align-items:center; justify-content:flex-end; gap:7px; flex-wrap:wrap}
+  .pill{display:inline-flex; align-items:center; justify-content:center; height:26px; padding:0 11px;
+    border-radius:4px; border:1px solid #4a515b;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.09), transparent 46%),
+      linear-gradient(160deg,#343941,#23272c 68%,#1e2126);
+    color:#d7dce3; text-decoration:none; font-family:"JetBrains Mono",monospace; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; line-height:1; white-space:nowrap;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.38)}
+  .pill:hover,.pill:focus-visible{border-color:#f5c518; color:#fff; outline:none}
+  .pill.donate{height:26px; padding:0 12px; border-radius:4px; border-color:#141518;
+    background:var(--yellow); color:#141518; font-family:"Anton","Archivo Black",sans-serif;
+    font-size:13px; letter-spacing:.08em; font-weight:400;
+    box-shadow:0 0 0 2px var(--yellow), 0 3px 0 rgba(0,0,0,.4)}
+  .pill.donate:hover,.pill.donate:focus-visible{filter:brightness(1.06); color:#141518}
+
+  main{flex:1; display:grid; grid-template-columns: 600px 1fr; gap:40px; padding:26px 64px 36px; align-items:center;}
+
+  /* logo on a riveted steel plate with duct tape */
+  .bench{position:relative; display:flex; justify-content:center; align-items:center; height:100%}
+  .plate{position:relative; width:560px; height:640px; border-radius:22px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.07), transparent 40%),
+      repeating-linear-gradient(100deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+      linear-gradient(160deg,#343941,#23272c 60%,#1e2126);
+    border:1px solid #454b54;
+    box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 8px rgba(0,0,0,.18);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .plate::before,.plate::after,.rivet3,.rivet4{content:""; position:absolute; width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e3e6ea, #8b919a 55%, #4b5058);
+    box-shadow:0 1px 2px rgba(0,0,0,.7)}
+  .plate::before{top:18px; left:18px} .plate::after{top:18px; right:18px}
+  .rivet3{bottom:18px; left:18px} .rivet4{bottom:18px; right:18px}
+  .plate img{width:520px; height:520px; object-fit:contain; filter:drop-shadow(0 18px 26px rgba(0,0,0,.55)); position:relative; z-index:2}
+  .tape{position:absolute; width:190px; height:54px; z-index:3;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg,#d7dbe1 0%, #b4bac3 45%, #cdd2d9 55%, #a7adb6 100%);
+    opacity:.93;
+    clip-path:polygon(0 6%,3% 0,7% 8%,11% 2%,100% 0,97% 10%,100% 22%,96% 34%,100% 48%,97% 60%,100% 74%,96% 86%,100% 100%,10% 97%,6% 100%,3% 94%,0 98%,2% 80%,0 62%,3% 48%,0 30%,3% 18%);
+    box-shadow:0 6px 12px rgba(0,0,0,.4);
+  }
+  .tape.tl{top:-14px; left:-46px; transform:rotate(-38deg)}
+  .tape.br{bottom:-12px; right:-46px; transform:rotate(-38deg)}
+  .stencil{position:absolute; bottom:26px; left:0; right:0; text-align:center; z-index:4;
+    font-family:"Allerta Stencil","Black Ops One",sans-serif; font-size:15px; letter-spacing:.34em; color:rgba(230,233,238,.55)}
+
+  .content{display:flex; flex-direction:column; gap:16px; max-width:700px}
+  .badge{align-self:flex-start; display:inline-flex; align-items:center; gap:14px;
+    background:var(--yellow); color:#141518; padding:12px 22px 12px 16px; border-radius:6px;
+    font-family:"Anton","Archivo Black",sans-serif; font-size:30px; letter-spacing:.08em; line-height:1;
+    box-shadow:0 0 0 3px #141518, 0 0 0 5px var(--yellow), 0 10px 24px rgba(0,0,0,.45);
+    transform:rotate(-1.2deg)}
+  .badge svg{width:30px; height:30px}
+  h1{margin:0; font-family:"Anton","Archivo Black",sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:72px; line-height:.92; letter-spacing:.01em}
+  h1 em{font-style:normal; color:var(--yellow)}
+  .lead{margin:0; font-size:20px; line-height:1.5; color:#c9ced6; max-width:640px}
+  .lead b{color:#fff; font-weight:600}
+
+  .projects{display:flex; flex-direction:column; gap:12px}
+  .product{position:relative; display:grid; grid-template-columns: 150px 1fr; gap:18px; align-items:center;
+    background:linear-gradient(160deg,#2c3138,#22262b);
+    border:1px solid var(--edge); border-radius:16px; padding:14px 18px 14px 16px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
+  .product::before{content:""; position:absolute; left:0; top:14px; bottom:14px; width:5px; border-radius:0 4px 4px 0; background:var(--hp-gold)}
+  .cards{position:relative; height:132px}
+  .cards img{position:absolute; border-radius:8px; box-shadow:0 10px 22px rgba(0,0,0,.55)}
+  .cards .back{width:86px; left:0; top:10px; transform:rotate(-9deg)}
+  .cards .front{width:94px; left:30px; top:2px; transform:rotate(6deg); border:2px solid rgba(217,177,92,.7)}
+  .cards.farm{display:flex; align-items:center; justify-content:center}
+  .cards.farm img{position:relative; left:auto; top:auto; width:112px; height:112px; border-radius:50%;
+    transform:rotate(-4deg); border:2px solid rgba(217,177,92,.7); object-fit:cover; background:#f4efe2}
+  .tag{display:inline-flex; align-items:center; gap:8px; font-family:"JetBrains Mono",monospace; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--hp-gold)}
+  .tag i{width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2); display:inline-block}
+  .product h2{margin:4px 0 4px; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:32px; letter-spacing:.02em; line-height:1}
+  .product p{margin:0 0 10px; color:#c2c8d0; font-size:15.5px; line-height:1.4}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:8px;
+    background:var(--hp-gold); color:#1a1408; font-weight:700; font-size:15.5px; text-decoration:none;
+    box-shadow:0 6px 0 #9c7a33, 0 12px 22px rgba(0,0,0,.35)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn svg{width:18px; height:18px}
+
+  footer{flex:none; height:46px; display:flex; align-items:center; justify-content:space-between; padding:0 64px;
+    font-size:14px; color:var(--muted); letter-spacing:.02em}
+  footer .mono{font-family:"JetBrains Mono",monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase}
+
+  @media (max-width:1280px){
+    header,footer{padding-left:32px; padding-right:32px}
+    main{grid-template-columns:minmax(300px,46%) 1fr; gap:24px; padding:20px 32px 16px}
+    .plate{width:min(520px,100%); height:auto; aspect-ratio:7/8}
+    .plate img{width:90%; height:auto; max-width:520px}
+    h1{font-size:clamp(44px,5.2vw,64px)}
+    .lead{font-size:17px}
+    .product h2{font-size:30px}
+  }
+
+  @media (max-height:860px) and (min-width:981px){
+    main{padding-top:12px; padding-bottom:10px}
+    .content{gap:10px}
+    .badge{font-size:26px; padding:10px 18px 10px 14px}
+    h1{font-size:54px}
+    .lead{font-size:16px}
+    .projects{gap:10px}
+    .product{padding:10px 14px 10px 12px}
+    .cards{height:112px}
+    .cards .back{width:74px}
+    .cards .front{width:82px; left:26px}
+    .cards.farm img{width:96px; height:96px}
+    .product h2{font-size:28px}
+    .product p{margin-bottom:8px; font-size:14.5px}
+    .btn{padding:8px 14px; font-size:14.5px}
+  }
+
+  @media (max-width:980px){
+    html,body{height:auto}
+    body{overflow:auto; min-height:100vh}
+    header{height:auto; min-height:64px; padding:12px 20px; gap:10px; flex-wrap:wrap}
+    .header-tools{width:100%; align-items:flex-start}
+    .shop-links{width:100%; justify-content:flex-end}
+    main{grid-template-columns:1fr; gap:22px; padding:18px 20px 24px; align-items:start}
+    .bench{height:auto; padding:18px 10px 10px}
+    .plate{width:min(480px, calc(100vw - 56px)); height:auto; aspect-ratio:7/8}
+    .plate img{width:88%; height:auto}
+    .tape{width:140px; height:42px}
+    .tape.tl{left:-16px; top:-10px}
+    .tape.br{right:-16px; bottom:-8px}
+    .content{max-width:none}
+    h1{font-size:clamp(42px,10vw,68px)}
+    .lead{font-size:17px; max-width:none}
+    .product{grid-template-columns:160px 1fr; gap:18px}
+    .cards{width:160px}
+    footer{height:auto; min-height:46px; padding:12px 20px; gap:8px; flex-wrap:wrap}
+  }
+
+  @media (max-width:560px){
+    header{align-items:flex-start}
+    .brand{font-size:18px}
+    .brand img{width:38px; height:38px}
+    .brand-text{flex-direction:column; align-items:flex-start; gap:3px}
+    .vet{align-self:flex-start; font-size:8px; letter-spacing:.14em; height:15px; padding:0 5px}
+    .job{width:100%; font-size:11px; letter-spacing:.08em}
+    .pill{height:24px; padding:0 9px; font-size:10px; letter-spacing:.08em}
+    .pill.donate{height:24px; padding:0 10px; font-size:12px}
+    .badge{font-size:22px; padding:10px 16px 10px 12px; gap:10px}
+    .badge svg{width:24px; height:24px}
+    .product{grid-template-columns:1fr; padding:18px 16px 18px 18px}
+    .cards{height:168px; width:160px}
+    .cards.farm img{width:124px; height:124px}
+    .btn{width:100%; justify-content:center}
+    footer{flex-direction:column; align-items:flex-start}
+    footer .mono{letter-spacing:.08em}
+  }
+
+  /* About / Bio section (text-only) */
+  .bio-wrap{padding:24px 64px 38px;}
+  .bio-card{
+    position:relative; display:flex; flex-direction:column; gap:14px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.05), transparent 42%),
+      linear-gradient(160deg,#2c3138,#202429 65%,#1a1d22);
+    border:1px solid var(--edge); border-radius:20px; padding:32px 42px;
+    box-shadow:0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .bio-card::before{content:""; position:absolute; left:0; top:22px; bottom:22px; width:6px; border-radius:0 4px 4px 0; background:var(--yellow)}
+  .bio-kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--yellow);
+  }
+  .bio-kicker i{width:8px; height:8px; border-radius:50%; background:var(--yellow); display:inline-block}
+  .bio-card h2{
+    margin:0; font-family:"Anton","Archivo Black",sans-serif; font-weight:400;
+    text-transform:uppercase; font-size:42px; line-height:1.02; letter-spacing:.01em; color:#fff;
+  }
+  .bio-card h2 em{font-style:normal; color:var(--yellow)}
+  .bio-card p{
+    margin:0; font-size:19px; line-height:1.62; color:#d8dde4; max-width:980px;
+  }
+  .bio-card p strong{color:#fff; font-weight:600}
+  @media (max-width:1100px){
+    .bio-wrap{padding:20px 32px 28px}
+    .bio-card{padding:26px 30px}
+    .bio-card h2{font-size:36px}
+    .bio-card p{font-size:17.5px}
+  }
+  @media (max-width:860px){
+    .bio-wrap{padding:14px 20px 24px}
+    .bio-card{padding:22px 22px}
+    .bio-card h2{font-size:30px}
+  }
+
+
+  /* Coming Soon · under-construction project slots */
+  .coming-wrap{padding:4px 64px 44px;}
+  .coming-head{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin:0 0 18px}
+  .coming-kicker{display:inline-flex; align-items:center; gap:10px;
+    font-family:"JetBrains Mono",monospace; font-size:17px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--yellow);}
+  .coming-kicker i{width:11px; height:11px; border-radius:50%; background:var(--yellow); display:inline-block;
+    animation:pulseDot 1.6s ease-in-out infinite}
+  .coming-sub{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:24px; letter-spacing:.03em; color:#e7e9ec; text-transform:uppercase}
+  .coming-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+  .coming-box{
+    position:relative; overflow:hidden; border-radius:18px;
+    background:linear-gradient(165deg,#1c2026 0%, #171a1f 100%);
+    border:1px solid #454b54;
+    box-shadow:0 22px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+    display:flex; flex-direction:column;
+  }
+  .coming-box .hz{height:14px; flex:none;
+    background:repeating-linear-gradient(135deg, var(--yellow) 0 16px, #141518 16px 32px);
+    border-bottom:1px solid rgba(0,0,0,.5)}
+  .coming-inner{margin:16px 16px 18px; border:3px dashed rgba(245,197,24,.62); border-radius:12px;
+    padding:16px 16px 18px; display:flex; flex-direction:column; gap:14px; flex:1;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px)}
+  .coming-top{display:flex; flex-direction:column; align-items:flex-start; gap:10px}
+  .cs-badge{display:inline-flex; align-items:center; gap:10px; background:var(--yellow); color:#141518;
+    padding:9px 16px; border-radius:5px; transform:rotate(-1.2deg);
+    font-family:"Anton","Archivo Black",sans-serif; font-size:30px; letter-spacing:.08em; line-height:1;
+    box-shadow:0 0 0 2px #141518, 0 0 0 4px var(--yellow), 0 6px 14px rgba(0,0,0,.45)}
+  .cs-badge .dot{width:12px; height:12px; border-radius:50%; background:#141518; display:inline-block; position:relative}
+  .cs-badge .dot::after{content:""; position:absolute; inset:-5px; border-radius:50%; border:3px solid #141518;
+    animation:pulseRing 1.6s ease-out infinite}
+  .slot-tag{font-family:"JetBrains Mono",monospace; font-size:16px; font-weight:500; letter-spacing:.14em;
+    text-transform:uppercase; color:#dfe3e9; white-space:nowrap}
+  .art-frame{position:relative; border-radius:10px; overflow:visible; border:2px solid #3d434c;
+    background:#1c2026; aspect-ratio:16/9; box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+  .art-frame img{display:block; width:100%; height:100%; object-fit:cover; border-radius:8px; transform-origin:50% 90%;
+    animation:crewBob 3.2s ease-in-out infinite}
+  .coming-box:nth-child(2) .art-frame img{animation-delay:-1.1s; animation-name:crewSway}
+  .coming-box:nth-child(3) .art-frame img{animation-delay:-2.1s}
+  .art-tape{position:absolute; width:96px; height:26px; z-index:2; opacity:.9; pointer-events:none;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg,#d7dbe1 0%, #b4bac3 45%, #cdd2d9 55%, #a7adb6 100%);
+    clip-path:polygon(0 8%,4% 0,9% 10%,14% 3%,100% 0,96% 12%,100% 26%,95% 40%,100% 55%,96% 68%,100% 82%,95% 92%,100% 100%,12% 96%,7% 100%,3% 92%,0 98%,3% 80%,0 62%,4% 48%,0 30%,4% 18%);
+    box-shadow:0 4px 8px rgba(0,0,0,.45)}
+  .art-tape.l{top:-13px; left:-14px; transform:rotate(-40deg)}
+  .art-tape.r{bottom:-13px; right:-14px; transform:rotate(-40deg)}
+  .coming-title{margin:0; font-family:"Anton","Archivo Black",sans-serif; font-weight:400; text-transform:uppercase;
+    font-size:34px; letter-spacing:.02em; line-height:1; color:#fff}
+  .coming-status{display:flex; align-items:center; gap:12px; margin:0;
+    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:23px; letter-spacing:.04em;
+    text-transform:uppercase; color:#e7e9ec; min-height:56px; align-items:flex-start}
+  .coming-status .sdot{margin-top:6px}
+  .coming-status .sdot{width:14px; height:14px; border-radius:50%; background:var(--yellow); flex:none;
+    box-shadow:0 0 0 0 rgba(245,197,24,.6); animation:pulseDot 1.6s ease-in-out infinite}
+  .coming-box:nth-child(2) .coming-status .sdot,.coming-box:nth-child(2) .cs-badge .dot::after{animation-delay:.5s}
+  .coming-box:nth-child(3) .coming-status .sdot,.coming-box:nth-child(3) .cs-badge .dot::after{animation-delay:1s}
+  @keyframes crewBob{0%,100%{transform:translateY(0) scale(1.01)}50%{transform:translateY(-5px) scale(1.025)}}
+  @keyframes crewSway{0%,100%{transform:translateX(0) scale(1.01)}50%{transform:translateX(5px) scale(1.02)}}
+  @keyframes pulseDot{0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(245,197,24,.55)}50%{opacity:.55; box-shadow:0 0 0 8px rgba(245,197,24,0)}}
+  @keyframes pulseRing{0%{transform:scale(.6); opacity:.9}100%{transform:scale(1.5); opacity:0}}
+  @media (prefers-reduced-motion:reduce){.art-frame img,.coming-status .sdot,.coming-kicker i,.cs-badge .dot::after{animation:none}}
+  @media (max-width:1100px){
+    .coming-wrap{padding:4px 32px 32px}
+    .coming-grid{grid-template-columns:1fr 1fr; gap:18px}
+  }
+  @media (max-width:760px){
+    .coming-wrap{padding:4px 20px 28px}
+    .coming-grid{grid-template-columns:1fr}
+    .slot-tag{white-space:normal; font-size:13px; letter-spacing:.08em}
+  }
+
+  .mail-wrap{padding:4px 64px 36px;}
+  .mail-card{
+    position:relative; display:flex; flex-direction:column; gap:16px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.05), transparent 42%),
+      linear-gradient(160deg,#2c3138,#202429 65%,#1a1d22);
+    border:1px solid var(--edge); border-radius:20px; padding:32px 42px;
+    box-shadow:0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .mail-card::before{content:""; position:absolute; left:0; top:22px; bottom:22px; width:6px; border-radius:0 4px 4px 0; background:var(--yellow)}
+  .mail-kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--yellow);
+  }
+  .mail-kicker i{width:8px; height:8px; border-radius:50%; background:var(--yellow); display:inline-block}
+  .mail-card h2{
+    margin:0; font-family:"Anton","Archivo Black",sans-serif; font-weight:400;
+    text-transform:uppercase; font-size:42px; line-height:1.08; letter-spacing:.01em; color:#fff;
+  }
+  .mail-card h2 em{font-style:normal; color:var(--yellow)}
+  .mail-card > p{
+    margin:0; font-size:20px; line-height:1.55; color:#e4e8ee; max-width:980px;
+  }
+  .mail-address{
+    margin:4px 0 0; padding:22px 26px 24px;
+    background:#121417;
+    border:2px solid var(--yellow); border-radius:12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 22px rgba(0,0,0,.35);
+    font-style:normal;
+    display:flex; flex-direction:column; gap:6px;
+    max-width:640px;
+  }
+  .mail-address span{
+    display:block; color:#fff; font-weight:700;
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:clamp(28px, 3.4vw, 40px); line-height:1.22; letter-spacing:.01em;
+  }
+  .mail-address .mail-box{
+    color:var(--yellow); font-size:clamp(34px, 4.2vw, 48px); letter-spacing:.02em;
+  }
+  @media (max-width:1100px){
+    .mail-wrap{padding:4px 32px 28px}
+    .mail-card{padding:26px 30px}
+    .mail-card h2{font-size:36px}
+    .mail-card > p{font-size:18px}
+    .mail-address{padding:18px 20px 20px}
+  }
+  @media (max-width:860px){
+    .mail-wrap{padding:4px 20px 24px}
+    .mail-card{padding:22px 22px}
+    .mail-card h2{font-size:30px}
+    .mail-card > p{font-size:17.5px}
+    .mail-address{max-width:none; padding:16px 16px 18px}
+    .mail-address span{font-size:28px}
+    .mail-address .mail-box{font-size:34px}
+  }
+
+/* Member Berries binder (About card, right side) */
+.mb-binder{position:relative; display:block; width:var(--bw,180px); aspect-ratio:3/4; cursor:pointer; text-decoration:none;
+  transform:perspective(900px) rotateY(-14deg); transform-style:preserve-3d; transition:transform .2s ease;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.65));}
+.mb-binder:hover,.mb-binder:focus-visible{transform:perspective(900px) rotateY(-6deg) translateY(-3px); outline:none}
+.mb-binder .cover{position:absolute; inset:0; border-radius:6px 12px 12px 6px; overflow:hidden;
+  border:2px solid #0b0c0e; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 6px 0 0 -1px #2a2d33, 9px 0 0 -1px #111316;}
+.mb-binder .cover img{display:block; width:100%; height:100%; object-fit:cover}
+.mb-binder .spine{position:absolute; left:0; top:0; bottom:0; width:11%;
+  background:linear-gradient(90deg,#050506 0%,#1c1e22 35%,#2c2f35 60%,#0c0d0f 100%);
+  border-radius:6px 0 0 6px; box-shadow:inset -2px 0 3px rgba(0,0,0,.7);}
+.mb-binder .zip{position:absolute; right:-5px; top:4%; bottom:4%; width:9px; border-radius:4px;
+  background:
+    repeating-linear-gradient(180deg,#d9dde3 0 3px,#7d838c 3px 5px,#eef1f4 5px 7px,#6c727a 7px 9px);
+  box-shadow:0 0 0 1px #2a2d33, 1px 0 3px rgba(0,0,0,.6);}
+.mb-binder .zip::after{content:""; position:absolute; right:-3px; top:14%; width:14px; height:26px; border-radius:3px;
+  background:linear-gradient(180deg,#f1f3f6,#9aa0a8 60%,#5d626a); box-shadow:0 2px 3px rgba(0,0,0,.6);}
+.mb-binder .pages{position:absolute; right:-9px; top:3%; bottom:3%; width:8px; z-index:-1;
+  background:repeating-linear-gradient(90deg,#e9e6dc 0 1px,#bdb9ad 1px 2px); border-radius:0 3px 3px 0;}
+.mb-tag{display:inline-block; margin-top:12px; padding:5px 10px; border-radius:4px; background:var(--yellow); color:#141518;
+  font-family:"Anton","Archivo Black",sans-serif; font-size:15px; letter-spacing:.08em; text-transform:uppercase; line-height:1;
+  box-shadow:0 0 0 2px #141518, 0 3px 0 rgba(0,0,0,.45); white-space:nowrap}
+.mb-name{font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#fff; line-height:1.05}
+.mb-sub{font-family:"JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.14em; color:var(--yellow)}
+
+.bio-card{display:grid; grid-template-columns:1fr 300px; column-gap:28px; align-items:center}
+.bio-card > .bio-text{display:flex; flex-direction:column; gap:14px; min-width:0}
+.mb-bio{display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:6px 0}
+.mb-bio .mb-binder{--bw:190px}
+.mb-bio .mb-name{font-size:24px; margin-top:12px}
+.mb-bio .mb-sub{font-size:11px; margin-top:6px}
+
+@media (max-width:860px){
+  .bio-card{grid-template-columns:1fr}
+  .mb-bio{padding-top:10px}
+}
+</style>
+</head>
+<body>
+  <div class="hazard" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><img src="assets/dukktape_studios_logo_v4_smirk_transparent.png" alt=""><span class="brand-text"><span>Dukk<b>tape</b> Studios</span></span></div>
+    <div class="header-tools">
+      <div class="job">Workshop status: <span>build in progress</span></div>
+      <nav class="shop-links" aria-label="Shop and support">
+        <a class="pill" href="https://www.ebay.com/usr/dukktapestudios" target="_blank" rel="noopener noreferrer">eBay</a>
+        <a class="pill" href="https://www.etsy.com/shop/DukktapeStudio" target="_blank" rel="noopener noreferrer">Etsy</a>
+        <a class="pill" href="https://x.com/dukktapeStudios" target="_blank" rel="noopener noreferrer" aria-label="Dukktape Studios on X">X</a>
+        <a class="pill" href="https://www.youtube.com/@dukktapestudios" target="_blank" rel="noopener noreferrer" aria-label="Dukktape Studios on YouTube">YouTube</a>
+        <a class="pill donate" href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=dukktapestudios%40gmail.com&amp;item_name=Dukktape%20Studios&amp;currency_code=USD" target="_blank" rel="noopener noreferrer">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bench" aria-label="Dukktape Studios logo">
+      <div class="plate">
+        <span class="rivet3" aria-hidden="true"></span><span class="rivet4" aria-hidden="true"></span>
+        <span class="tape tl" aria-hidden="true"></span>
+        <span class="tape br" aria-hidden="true"></span>
+        <img src="assets/dukktape_studios_logo_v4_smirk_transparent.png" alt="Dukktape Studios logo: a smirking duck in a blue hoodie with duct-tape rolls">
+        
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>
+        Under Construction
+      </div>
+      <h1>Dukktape Studios<br><em>is getting built.</em></h1>
+      <p class="lead">Our official studio home is <b>under construction</b>. Games, cards, content and tech projects are being lined up behind the tape. Two of them are already live:</p>
+
+      <div class="projects">
+        <a class="product" href="https://hoofprintlegends.com/" style="text-decoration:none;color:inherit" aria-label="Visit Hoofprint Legends">
+          <div class="cards">
+            <img class="back" src="assets/hoofprint_card_back.png" alt="Hoofprint Legends card back">
+            <img class="front" src="assets/hoofprint_bucephalus.jpg" alt="Hoofprint Legends Bucephalus Legendary card">
+          </div>
+          <div>
+            <div class="tag"><i></i>Featured Product · Live Now</div>
+            <h2>Hoofprint Legends</h2>
+            <p>Collectible horse trading card game. 220 cards covering history, racing, and breeds.</p>
+            <span class="btn">Visit Hoofprint Legends
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a class="product" href="https://flockonaquarter.com/" style="text-decoration:none;color:inherit" aria-label="Visit Flock on a Quarter">
+          <div class="cards farm">
+            <img src="assets/flock_on_a_quarter_logo.jpg" alt="Flock on a Quarter logo: a red barn, sunrise, two hens and a goat">
+          </div>
+          <div>
+            <div class="tag"><i></i>Featured Product · Live Now</div>
+            <h2>Flock on a Quarter</h2>
+            <p>Small farm — chickens, goats, and a pet turkey.</p>
+            <span class="btn">Visit Flock on a Quarter
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <section class="bio-wrap" aria-label="About Dukktape Studios">
+    <div class="bio-card"><div class="bio-text">
+      <div class="bio-kicker"><i></i>About · Behind the Tape</div>
+      <h2>Just a guy, a laptop, and <em>an internet connection.</em></h2>
+      <p><strong>I'm just a guy with my own issues, a laptop, and an internet connection.</strong></p>
+      <p>No real studio besides where I am at the time, no big team, and no pretending I have it all figured out. Most days I'm bouncing between designing original card games, throwing together scrappy little apps and games, clearing out what I don't need, and trying to take better care of my health and my life along the way.</p>
+      <p>I'm not always consistent, and plenty of things take a few tries. I just keep showing up, learning as I go, and duct-taping it together until it works.</p>
+    </div>
+      <div class="mb-bio"><a class="mb-binder" href="member-berries/" aria-label="Open the Member Berries binder">
+          <span class="pages" aria-hidden="true"></span>
+          <span class="cover"><img src="member-berries/page_00.jpg" alt="Member Berries binder cover"></span>
+          <span class="spine" aria-hidden="true"></span>
+          <span class="zip" aria-hidden="true"></span>
+        </a><span class="mb-tag">Click to open</span><div class="mb-name">Member Berries<br>Binder</div><div class="mb-sub">Flip through the cards</div></div>
+    </div>
+  </section>
+
+
+  <section class="coming-wrap" aria-label="Coming soon projects">
+    <div class="coming-head">
+      <div class="coming-kicker"><i></i>In the Workshop · Coming Soon</div>
+      <div class="coming-sub">The crew is on it — new projects under construction</div>
+    </div>
+    <div class="coming-grid">
+      <article class="coming-box">
+        <div class="hz" aria-hidden="true"></div>
+        <div class="coming-inner">
+          <div class="coming-top">
+            <span class="cs-badge"><span class="dot"></span>Coming Soon</span>
+            <span class="slot-tag">Project Slot 01 · Framing</span>
+          </div>
+          <div class="art-frame">
+            <img src="assets/crew_1.jpg" alt="Tiny cartoon duck construction crew in yellow hard hats and orange vests framing a wooden crate and taping it with silver duct tape">
+            </div>
+          <h3 class="coming-title">Empty Project Slot</h3>
+          <p class="coming-status"><span class="sdot"></span>Under construction · Framing</p>
+        </div>
+      </article>
+      <article class="coming-box">
+        <div class="hz" aria-hidden="true"></div>
+        <div class="coming-inner">
+          <div class="coming-top">
+            <span class="cs-badge"><span class="dot"></span>Coming Soon</span>
+            <span class="slot-tag">Project Slot 02 · Rigging</span>
+          </div>
+          <div class="art-frame">
+            <img src="assets/crew_2.jpg" alt="Tiny cartoon duck construction crew in yellow hard hats operating a yellow crane hoisting a giant roll of silver duct tape over steel girders">
+            </div>
+          <h3 class="coming-title">Empty Project Slot</h3>
+          <p class="coming-status"><span class="sdot"></span>Under construction · Rigging</p>
+        </div>
+      </article>
+      <article class="coming-box">
+        <div class="hz" aria-hidden="true"></div>
+        <div class="coming-inner">
+          <div class="coming-top">
+            <span class="cs-badge"><span class="dot"></span>Coming Soon</span>
+            <span class="slot-tag">Project Slot 03 · Blueprints</span>
+          </div>
+          <div class="art-frame">
+            <img src="assets/crew_3.jpg" alt="Tiny cartoon duck construction crew in yellow hard hats and tool belts studying a glowing blue blueprint on a workbench">
+            </div>
+          <h3 class="coming-title">Empty Project Slot</h3>
+          <p class="coming-status"><span class="sdot"></span>Under construction · Blueprints</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Dukktape Studios</span>
+    <span class="mono">dukktapestudios.com · pardon our dust</span>
+  </footer>
+  <div class="hazard bottom" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Berries Binder | Dukktape Studios</title>
+<meta name="description" content="Flip through the Member Berries binder from Dukktape Studios: a digital look at classic 90s trading cards, from Pokémon Base Set and Digimon to Power Rangers, Magic and pop culture.">
+<link rel="canonical" href="https://dukktapestudios.com/member-berries/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dukktape Studios">
+<meta property="og:title" content="Member Berries Binder | Dukktape Studios">
+<meta property="og:description" content="Flip through the Member Berries binder from Dukktape Studios: a digital look at classic 90s trading cards, from Pokémon Base Set and Digimon to Power Rangers, Magic and pop culture.">
+<meta property="og:url" content="https://dukktapestudios.com/member-berries/">
+<meta property="og:image" content="https://dukktapestudios.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dukktape Studios duck logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Member Berries Binder | Dukktape Studios">
+<meta name="twitter:description" content="Flip through the Member Berries binder from Dukktape Studios: a digital look at classic 90s trading cards, from Pokémon Base Set and Digimon to Power Rangers, Magic and pop culture.">
+<meta name="twitter:image" content="https://dukktapestudios.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#f5c518; --text:#f4f5f7; --muted:#b4bcc7;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Inter",system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 50% 40%, rgba(255,255,255,.055), transparent 70%),
+      linear-gradient(180deg,#22252a 0%, #141619 100%);
+    overflow:hidden}
+  button{font:inherit}
+  .viewer{position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; padding:12px 18px 12px; gap:10px}
+  .topbar{width:100%; max-width:1380px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex:none}
+  .title{font-family:"Anton","Archivo Black",sans-serif; font-size:32px; letter-spacing:.04em; text-transform:uppercase; line-height:1}
+  .title em{font-style:normal; color:var(--yellow)}
+  .back{color:var(--muted); text-decoration:none; font-family:"JetBrains Mono",monospace; font-size:14px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border:1px solid #4a515b; border-radius:6px}
+  .back:hover,.back:focus-visible{color:#fff; border-color:var(--yellow); outline:none}
+  .status{flex:none; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:26px; letter-spacing:.06em; text-transform:uppercase; color:#fff; line-height:1.1; text-align:center}
+  .status small{display:block; font-family:"JetBrains Mono",monospace; font-weight:400; font-size:13px; letter-spacing:.1em; color:var(--muted); margin-top:3px}
+
+  .stage{flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; gap:18px; touch-action:pan-y}
+
+  /* binder frame holding ONE page */
+  .binder{position:relative; height:100%; display:flex; align-items:stretch;
+    padding:16px 18px 16px 14px;
+    background:linear-gradient(135deg, rgba(255,255,255,.06), transparent 40%), linear-gradient(160deg,#1d1f23,#0e0f11 70%);
+    border-radius:18px; border:2px solid #050506;
+    box-shadow:0 30px 60px rgba(0,0,0,.7), inset 0 0 0 6px #15171a, inset 0 0 0 8px #2a2d33;}
+  .rings{position:relative; width:46px; flex:none; margin-right:6px; border-radius:10px 0 0 10px;
+    background:linear-gradient(90deg,#0a0b0d,#1b1d21 60%,#101215);}
+  .ring{position:absolute; right:-16px; width:62px; height:22px; border-radius:50%;
+    border:6px solid #c5cad1; border-top-color:#f3f5f7; border-bottom-color:#7c828a;
+    box-shadow:0 3px 5px rgba(0,0,0,.65), inset 0 1px 1px rgba(255,255,255,.6); z-index:3}
+  .ring:nth-child(1){top:15%}
+  .ring:nth-child(2){top:47%}
+  .ring:nth-child(3){top:79%}
+
+  .page{position:relative; height:100%; aspect-ratio:3/4; border-radius:6px; overflow:hidden;
+    background:#0b0c0e; box-shadow:0 6px 16px rgba(0,0,0,.6)}
+  .page.cover img{display:block; width:100%; height:100%; object-fit:cover}
+
+  /* 3x3 nine-pocket sheet */
+  .sheet{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+    gap:2.2%; padding:3.2% 3% 3% 4.2%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg,#1a1c20 0%, #111316 100%);
+  }
+  .pocket{position:relative; min-width:0; min-height:0; border-radius:5px; padding:3.5%;
+    background:linear-gradient(150deg, rgba(255,255,255,.075), rgba(255,255,255,.025) 55%, rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -6px 10px rgba(0,0,0,.25);
+    display:flex; align-items:center; justify-content:center}
+  .pocket::after{content:""; position:absolute; left:6%; right:6%; top:0; height:7%; border-radius:0 0 4px 4px;
+    background:linear-gradient(180deg, rgba(255,255,255,.10), transparent); pointer-events:none}
+  .pocket.empty{background:linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); border-color:rgba(255,255,255,.08)}
+  .card{position:relative; display:block; max-width:100%; max-height:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:4.5%/3.2%; overflow:hidden; line-height:0}
+  .card img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain}
+  .pocket .card{height:100%}
+  .pocket .card img{height:100%; width:auto}
+  .pocket .card.land{height:auto; width:100%}
+  .pocket .card.land img{width:100%; height:auto}
+  .card:focus-visible{outline:3px solid var(--yellow); outline-offset:2px}
+  .card:hover img{filter:brightness(1.07)}
+
+  .sidenav{flex:none; width:84px; height:120px; border-radius:12px; border:2px solid #5a626d; cursor:pointer;
+    background:linear-gradient(180deg, rgba(255,255,255,.10), transparent 46%), linear-gradient(160deg,#343941,#23272c 68%,#1e2126);
+    color:#fff; font-family:"Anton","Archivo Black",sans-serif; font-size:64px; line-height:1;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 3px 0 rgba(0,0,0,.4)}
+  .sidenav:hover:not(:disabled),.sidenav:focus-visible{border-color:var(--yellow); color:var(--yellow); outline:none}
+  .sidenav:disabled{opacity:.3; cursor:default}
+
+  .controls{flex:none; display:flex; align-items:center; justify-content:center; gap:14px; padding-bottom:2px; width:100%}
+  button.nav{height:58px; min-width:170px; padding:0 24px; border-radius:8px; border:2px solid #5a626d; cursor:pointer;
+    background:linear-gradient(180deg, rgba(255,255,255,.10), transparent 46%), linear-gradient(160deg,#343941,#23272c 68%,#1e2126);
+    color:#fff; font-family:"Anton","Archivo Black",sans-serif; font-size:24px; letter-spacing:.06em; text-transform:uppercase;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 3px 0 rgba(0,0,0,.4)}
+  button.nav:hover:not(:disabled),button.nav:focus-visible{border-color:var(--yellow); color:var(--yellow); outline:none}
+  button.nav:disabled{opacity:.3; cursor:default}
+  .tabs{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+  .tabs button{height:50px; padding:0 12px; border-radius:8px; border:2px solid #4a515b; cursor:pointer;
+    background:#23272c; color:#dde1e6; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:19px; letter-spacing:.04em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px}
+  .tabs button .dot{width:12px; height:12px; border-radius:50%; background:#6b727c; flex:none}
+  .tabs button:hover,.tabs button:focus-visible{border-color:var(--yellow); outline:none}
+  .tabs button.on{background:var(--yellow); color:#141518; border-color:var(--yellow)}
+  .tabs button.on .dot{background:#141518}
+
+  /* zoom lightbox */
+  .zoom{position:fixed; inset:0; background:rgba(5,6,7,.94); display:none; align-items:center; justify-content:center; z-index:20; padding:20px}
+  .zoom.on{display:flex}
+  .zoom .box{display:flex; flex-direction:column; align-items:center; gap:14px; max-width:96vw; max-height:96vh}
+  .zoom img{display:block; max-height:76vh; max-width:92vw; width:auto; height:auto; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.8)}
+  .zoom img.land{max-height:70vh}
+  .zoom .cap{text-align:center}
+  .zoom .cap .nm{font-family:"Anton","Archivo Black",sans-serif; font-size:36px; letter-spacing:.03em; text-transform:uppercase; color:#fff; line-height:1.05}
+  .zoom .cap .st{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:24px; letter-spacing:.04em; color:var(--yellow); margin-top:4px}
+  .zoom .x{position:absolute; top:14px; right:16px; width:60px; height:60px; border-radius:50%; border:2px solid #fff; background:#141518; color:#fff; font-size:34px; line-height:1; cursor:pointer}
+  .zoom .x:hover,.zoom .x:focus-visible{border-color:var(--yellow); color:var(--yellow); outline:none}
+  .zoom .closehint{position:absolute; left:20px; top:26px; color:#c9ced6; font-family:"JetBrains Mono",monospace; font-size:14px; letter-spacing:.08em; text-transform:uppercase}
+
+  @media (max-width:900px){
+    body{overflow:auto}
+    .viewer{position:static; min-height:100vh; padding:10px 8px 14px; gap:8px}
+    .title{font-size:26px}
+    .status{font-size:24px}
+    .stage{flex:none; gap:0; position:relative}
+    .sidenav{display:none}
+    .binder{height:auto; width:100%; max-width:520px; padding:10px 10px 10px 6px; border-radius:14px}
+    .rings{width:26px; margin-right:4px}
+    .ring{width:40px; height:15px; border-width:4px; right:-12px}
+    .page{height:auto; width:100%}
+    .controls{flex-wrap:wrap; gap:10px}
+    button.nav{height:60px; min-width:0; flex:1 1 40%; font-size:24px}
+    .tabs{order:3; width:100%}
+    .tabs button{height:44px; font-size:17px; padding:0 10px}
+    .zoom .cap .nm{font-size:28px}
+    .zoom .cap .st{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="viewer" role="region" aria-label="Member Berries binder">
+  <div class="topbar">
+    <div class="title">Member Berries <em>Binder</em></div>
+    <a class="back" href="../">‹ Back to site</a>
+  </div>
+  <div class="status" id="status" aria-live="polite">Cover</div>
+  <div class="stage" id="stage">
+    <button class="sidenav" id="prevSide" aria-label="Previous page">‹</button>
+    <div class="binder">
+      <div class="rings" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
+      <div class="page" id="page"></div>
+    </div>
+    <button class="sidenav" id="nextSide" aria-label="Next page">›</button>
+  </div>
+  <div class="controls">
+    <button class="nav" id="prev">‹ Previous</button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Binder pages"></div>
+    <button class="nav" id="next">Next ›</button>
+  </div>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Card zoom">
+  <span class="closehint">Click anywhere or press Esc to close</span>
+  <button class="x" id="zoomClose" aria-label="Close zoom">×</button>
+  <div class="box">
+    <img id="zoomImg" alt="">
+    <div class="cap"><div class="nm" id="zoomName"></div><div class="st" id="zoomSet"></div></div>
+  </div>
+</div>
+
+<script>
+const A = '../assets/binder-cards/';
+const C = (img, name, set, land) => ({img: A + img + '.jpg', name, set, land: !!land});
+// Each page: 9 pockets, left-to-right, top-to-bottom, matching the physical binder. null = empty pocket.
+const PAGES = [
+  {tab:'Cover', cover:'page_00.jpg'},
+  {tab:'Exodia', title:'Yu-Gi-Oh! · Exodia the Forbidden One', slots:[
+    C('ygo_right_arm','Right Arm of the Forbidden One','Yu-Gi-Oh!'),
+    C('ygo_exodia','Exodia the Forbidden One','Yu-Gi-Oh!'),
+    C('ygo_left_arm','Left Arm of the Forbidden One','Yu-Gi-Oh!'),
+    C('ygo_right_leg','Right Leg of the Forbidden One','Yu-Gi-Oh!'),
+    null,
+    C('ygo_left_leg','Left Leg of the Forbidden One','Yu-Gi-Oh!'),
+    null, null, null]},
+  {tab:'Pokémon', title:'Pokémon · Base Set starters', slots:[
+    C('pkm_squirtle','Squirtle','Pokémon TCG · Base Set · 63/102'),
+    null,
+    C('pkm_blastoise','Blastoise','Pokémon TCG · Base Set · 2/102'),
+    C('pkm_charmander','Charmander','Pokémon TCG · Base Set · 46/102'),
+    C('pkm_charmeleon','Charmeleon','Pokémon TCG · Base Set · 24/102'),
+    C('pkm_charizard','Charizard','Pokémon TCG · Base Set · 4/102'),
+    null,
+    C('pkm_ivysaur','Ivysaur','Pokémon TCG · Base Set · 30/102'),
+    C('pkm_venusaur','Venusaur','Pokémon TCG · Base Set · 15/102')]},
+  {tab:'Green Ranger', title:'Mighty Morphin Power Rangers · Green Ranger', slots:[
+    null, null, null,
+    null,
+    C('pr_green_ranger','The Green Ranger','Mighty Morphin Power Rangers · Collect-A-Card (1994) · #37'),
+    null,
+    null, null, null]},
+  {tab:'Digimon', title:'Digimon · Exclusive Preview holos', slots:[
+    C('dg_andromon','Andromon','Digimon · Upper Deck (1999) · Exclusive Preview · 24'),
+    C('dg_monzaemon','Monzaemon','Digimon · Upper Deck (1999) · Exclusive Preview · 27'),
+    null,
+    null,
+    C('dg_piximon','Piximon','Digimon · Upper Deck (1999) · Exclusive Preview · 52'),
+    null,
+    C('dg_weregarurumon','WereGarurumon','Digimon · Upper Deck (1999) · Exclusive Preview · 56'),
+    C('dg_megakabuterimon','MegaKabuterimon','Digimon · Upper Deck (1999) · Exclusive Preview · 87'),
+    null]},
+  {tab:'Magic', title:'Magic: The Gathering', slots:[
+    C('mtg_shivan_dragon','Shivan Dragon','Magic: The Gathering'),
+    null, null,
+    C('mtg_sol_ring','Sol Ring','Magic: The Gathering'),
+    C('mtg_lightning_bolt','Lightning Bolt','Magic: The Gathering'),
+    C('mtg_dark_ritual','Dark Ritual','Magic: The Gathering'),
+    null, null, null]},
+  {tab:'90s Pop Culture', title:'90s Pop Culture', slots:[
+    null, null, null,
+    C('neo_jhudora','Jhudora','Neopets Trading Card Game · 17/234'),
+    C('sw_darth_vader','Darth Vader, Dark Lord of the Sith','Star Wars CCG'),
+    null,
+    C('sp_theater','South Park · Kenny, Cartman & Kyle','South Park trading card', true),
+    C('sim_homer','Homer J. Simpson','The Simpsons trading card · Matt Groening'),
+    null]},
+  {tab:'Heihei', title:'Disney Lorcana · Heihei', slots:[
+    null, null, null,
+    null,
+    C('lor_persistent_presence','HeiHei – Persistent Presence','Disney Lorcana · Rise of the Floodborn · 43/204'),
+    C('lor_boat_snack','HeiHei – Boat Snack','Disney Lorcana · The First Chapter · 7/204'),
+    null,
+    C('lor_accidental_explorer','HeiHei – Accidental Explorer','Disney Lorcana · Into the Inklands · 107/204'),
+    C('lor_bumbling_rooster','Heihei – Bumbling Rooster','Disney Lorcana · Fabled · 86/204')]},
+];
+
+let v = 0;
+const q = new URLSearchParams(location.search);
+if (q.has('page')) v = Math.max(0, Math.min(PAGES.length - 1, parseInt(q.get('page'), 10) || 0));
+
+const pageEl = document.getElementById('page');
+const tabs = document.getElementById('tabs');
+PAGES.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('role', 'tab');
+  b.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+  b.appendChild(document.createTextNode(p.tab));
+  b.onclick = () => go(i);
+  tabs.appendChild(b);
+});
+
+function render(){
+  const p = PAGES[v];
+  pageEl.innerHTML = '';
+  pageEl.classList.toggle('cover', !!p.cover);
+  if (p.cover){
+    const img = document.createElement('img');
+    img.src = p.cover; img.alt = 'Member Berries binder cover';
+    pageEl.appendChild(img);
+  } else {
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    p.slots.forEach(c => {
+      const pk = document.createElement('div');
+      pk.className = 'pocket' + (c ? '' : ' empty');
+      if (c){
+        const b = document.createElement('button');
+        b.className = 'card' + (c.land ? ' land' : '');
+        b.setAttribute('aria-label', 'Zoom in on ' + c.name);
+        const img = document.createElement('img');
+        img.src = c.img; img.alt = c.name; img.loading = 'lazy';
+        b.appendChild(img);
+        b.onclick = () => openZoom(c);
+        pk.appendChild(b);
+      }
+      sheet.appendChild(pk);
+    });
+    pageEl.appendChild(sheet);
+  }
+  const atStart = v === 0, atEnd = v === PAGES.length - 1;
+  ['prev','prevSide'].forEach(id => document.getElementById(id).disabled = atStart);
+  ['next','nextSide'].forEach(id => document.getElementById(id).disabled = atEnd);
+  [...tabs.children].forEach((b, i) => { b.classList.toggle('on', i === v); b.setAttribute('aria-selected', i === v ? 'true' : 'false'); });
+  const st = document.getElementById('status');
+  st.innerHTML = '';
+  st.appendChild(document.createTextNode(p.cover ? 'Cover' : p.tab));
+  const sm = document.createElement('small');
+  sm.textContent = p.cover ? 'Page 1 of ' + PAGES.length + ' · click Next to start' : 'Page ' + (v + 1) + ' of ' + PAGES.length + (p.title ? ' · ' + p.title : '') + ' · click a card to zoom';
+  st.appendChild(sm);
+  // preload neighbors
+  [v - 1, v + 1].forEach(n => { const np = PAGES[n]; if (np && np.slots) np.slots.forEach(c => { if (c) { const im = new Image(); im.src = c.img; } }); });
+}
+function go(n){ if (n < 0 || n > PAGES.length - 1 || n === v) return; v = n; render(); }
+function step(d){ go(v + d); }
+
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+document.getElementById('prevSide').onclick = () => step(-1);
+document.getElementById('nextSide').onclick = () => step(1);
+
+const zoom = document.getElementById('zoom');
+let lastFocus = null;
+function openZoom(c){
+  lastFocus = document.activeElement;
+  const zi = document.getElementById('zoomImg');
+  zi.src = c.img; zi.alt = c.name; zi.classList.toggle('land', !!c.land);
+  document.getElementById('zoomName').textContent = c.name;
+  document.getElementById('zoomSet').textContent = c.set;
+  zoom.classList.add('on');
+  document.getElementById('zoomClose').focus();
+}
+function closeZoom(){ if (!zoom.classList.contains('on')) return; zoom.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+zoom.onclick = closeZoom;
+document.getElementById('zoomClose').onclick = closeZoom;
+
+document.addEventListener('keydown', e => {
+  if (zoom.classList.contains('on')){ if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeZoom(); } return; }
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+// swipe on touch screens
+let tx = null, ty = null;
+const stage = document.getElementById('stage');
+stage.addEventListener('touchstart', e => { const t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; }, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const t = e.changedTouches[0]; const dx = t.clientX - tx, dy = t.clientY - ty;
+  tx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+render();
+</script>
+</body>
+</html>
